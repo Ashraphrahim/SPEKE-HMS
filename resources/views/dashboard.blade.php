@@ -31,5 +31,5 @@
  <div class="card"><div>{{$label}}</div><div class="num">{{$counts[$k]}}</div></div>
  @endforeach
 </div>
-<div class="card"><h2>Recent reservations</h2><div style="overflow-x:auto"><table><tr><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr>@forelse($recent as $r)<tr><td>{{$r->guest_name}}</td><td>{{$r->room_number}}</td><td>{{$r->check_in}}</td><td>{{$r->check_out}}</td><td>{{$r->status}}</td></tr>@empty<tr><td colspan="5" class="muted">No reservations recorded yet.</td></tr>@endforelse</table></div></div>
+<div class="card"><h2>Recent reservations</h2><div style="overflow-x:auto"><table><tr><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Source</th></tr>@forelse($recent as $r)<tr><td>{{$r->guest_name}}</td><td>{{$r->room_number}}</td><td>{{$r->check_in}}</td><td>{{$r->check_out}}</td><td>{{$r->status}}</td><td>{{strtoupper($r->source ?? 'admin')}}</td></tr>@empty<tr><td colspan="6" class="muted">No reservations recorded yet.</td></tr>@endforelse</table></div></div>
 @endsection
