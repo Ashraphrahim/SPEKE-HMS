@@ -1,0 +1,5 @@
+@extends('public.layout')
+@section('title','Reservation Received | SPEKE HOTEL')
+@section('content')
+<section class="section soft"><div class="confirmation"><div class="eyebrow" style="color:#a77d3f">Reservation request received</div><h2>Thank you, {{ $reservation->guest_name }}.</h2><p class="muted">Your reservation request has been sent to SPEKE HOTEL. Please keep this reference number.</p><div class="ref">{{ $reservation->booking_reference }}</div><p><span class="pill">Pending hotel confirmation</span></p><div style="text-align:left;background:#f7f9fb;padding:18px;margin:24px 0"><p><strong>Room:</strong> {{ $reservation->room_number }}</p><p><strong>Check-in:</strong> {{ $reservation->check_in }}</p><p><strong>Check-out:</strong> {{ $reservation->check_out }}</p><p><strong>Guests:</strong> {{ $reservation->adults }}</p><p><strong>Estimated total:</strong> UGX {{ number_format($reservation->total_amount) }}</p></div><p class="muted" style="font-size:12px">This is a reservation request, not a payment receipt or final confirmation. The hotel team will review it.</p><a class="btn" href="/stay">Return to hotel website</a></div></section>
+@endsection
