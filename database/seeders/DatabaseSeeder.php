@@ -1,10 +1,10 @@
 <?php
 
-namespace Database\Seeders;
+namespace Database\\Seeders;
 
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\\Database\\Seeder;
+use Illuminate\\Support\\Facades\\DB;
+use Illuminate\\Support\\Facades\\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -14,18 +14,22 @@ class DatabaseSeeder extends Seeder
         $password = env('ADMIN_PASSWORD');
 
         if (!$password) {
-            throw new \RuntimeException('ADMIN_PASSWORD must be set before seeding the administrator account.');
+            throw new \\RuntimeException('ADMIN_PASSWORD must be set before seeding the administrator account.');
         }
 
-        DB::table('users')->updateOrInsert(
-            ['email' => $email],
-            [
+        // Create the initial administrator only once. Never overwrite a password
+        // that the administrator has changed from the application.
+        $exists = DB::table('users')->where('email', $email)->exists();
+
+        if (!$exists) {
+            DB::table('users')->insert([
                 'name' => 'SPEKE Administrator',
+                'email' => $email,
                 'password' => Hash::make($password),
                 'role' => 'admin',
-                'updated_at' => now(),
                 'created_at' => now(),
-            ]
-        );
+                'updated_at' => now(),
+            ]);
+        }
     }
 }
