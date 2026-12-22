@@ -5,9 +5,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 class HotelController {
  private array $modules = [
-  'rooms'=>['title'=>'Rooms','table'=>'rooms','fields'=>['room_number'=>'Room number','room_type'=>'Room type','floor'=>'Floor','rate'=>'Rate (UGX)','status'=>'Status']],
+  'rooms'=>['title'=>'Rooms','table'=>'rooms','fields'=>['room_number'=>'Room number','room_type'=>'Room type','floor'=>'Floor','rate'=>'Rate (UGX)','status'=>'Status','max_guests'=>'Maximum guests','description'=>'Room description','image_url'=>'Room photo URL']],
   'guests'=>['title'=>'Guests','table'=>'guests','fields'=>['full_name'=>'Full name','phone'=>'Phone','email'=>'Email','nationality'=>'Nationality','id_number'=>'ID / Passport']],
-  'reservations'=>['title'=>'Reservations','table'=>'reservations','fields'=>['guest_name'=>'Guest name','room_number'=>'Room number','check_in'=>'Check-in (YYYY-MM-DD)','check_out'=>'Check-out (YYYY-MM-DD)','adults'=>'Adults','status'=>'Status','total_amount'=>'Total (UGX)']],
+  'reservations'=>['title'=>'Reservations','table'=>'reservations','fields'=>['guest_name'=>'Guest name','room_number'=>'Room number','check_in'=>'Check-in (YYYY-MM-DD)','check_out'=>'Check-out (YYYY-MM-DD)','adults'=>'Adults','status'=>'Status','total_amount'=>'Total (UGX)','booking_reference'=>'Booking reference','source'=>'Booking source']],
   'payments'=>['title'=>'Payments','table'=>'payments','fields'=>['guest_name'=>'Guest name','reference'=>'Reference','amount'=>'Amount (UGX)','method'=>'Method','paid_at'=>'Payment date']],
   'staff'=>['title'=>'Staff','table'=>'staff','fields'=>['full_name'=>'Full name','job_title'=>'Job title','phone'=>'Phone','email'=>'Email','salary'=>'Salary (UGX)']],
   'restaurant'=>['title'=>'Restaurant','table'=>'restaurant_orders','fields'=>['item_name'=>'Item','quantity'=>'Quantity','unit_price'=>'Unit price (UGX)','guest_name'=>'Guest / room','status'=>'Status']],
