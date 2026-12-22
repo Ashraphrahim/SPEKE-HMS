@@ -1,7 +1,7 @@
 <?php
-use Illuminate\\Support\\Facades\\Route;
-use App\\Http\\Controllers\\AuthController;
-use App\\Http\\Controllers\\HotelController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HotelController;
 Route::get('/login',[AuthController::class,'form'])->name('login');
 Route::post('/login',[AuthController::class,'login']);
 Route::post('/logout',[AuthController::class,'logout']);
