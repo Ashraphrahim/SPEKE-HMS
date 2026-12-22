@@ -89,7 +89,7 @@ tbody tr:hover{background:#fbfdff}
 <div class="wrap">
  <aside>
   <div class="nav-label">Workspace</div>
-  <a href="/">Dashboard</a><a href="/rooms">Rooms</a><a href="/guests">Guests</a><a href="/reservations">Reservations</a><a href="/payments">Payments</a><a href="/staff">Staff</a><a href="/restaurant">Restaurant</a><a href="/inventory">Inventory</a>
+  <a href="/">Dashboard</a><a href="/rooms">Rooms</a><a href="/guests">Guests</a><a href="/reservations">Reservations</a><a href="/payments">Payments</a><a href="/staff">Staff</a><a href="/restaurant">Restaurant</a><a href="/inventory">Inventory</a><a href="/settings/password">Admin Settings</a>
  </aside>
  <main>@yield('content')</main>
 </div>
