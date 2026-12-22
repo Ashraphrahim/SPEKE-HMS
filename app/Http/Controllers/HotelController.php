@@ -1,8 +1,8 @@
 <?php
-namespace App\Http\Controllers;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
+namespace App\\Http\\Controllers;
+use Illuminate\\Http\\Request;
+use Illuminate\\Support\\Facades\\DB;
+use Illuminate\\Support\\Str;
 class HotelController {
  private array $modules = [
   'rooms'=>['title'=>'Rooms','table'=>'rooms','fields'=>['room_number'=>'Room number','room_type'=>'Room type','floor'=>'Floor','rate'=>'Rate (UGX)','status'=>'Status']],
@@ -16,7 +16,22 @@ class HotelController {
  public function dashboard(){
   $counts=[]; foreach($this->modules as $key=>$m) $counts[$key]=DB::table($m['table'])->count();
   $recent=DB::table('reservations')->orderByDesc('id')->limit(5)->get();
-  return view('dashboard',compact('counts','recent'));
+
+  $todayRevenue=(float)DB::table('payments')->whereDate(DB::raw('COALESCE(paid_at, created_at)'),today())->sum('amount');
+  $monthRevenue=(float)DB::table('payments')->whereYear(DB::raw('COALESCE(paid_at, created_at)'),now()->year)->whereMonth(DB::raw('COALESCE(paid_at, created_at)'),now()->month)->sum('amount');
+  $totalRevenue=(float)DB::table('payments')->sum('amount');
+
+  $revenueChart=[];
+  for($i=5;$i>=0;$i--){
+   $month=now()->startOfMonth()->subMonths($i);
+   $amount=(float)DB::table('payments')
+    ->whereYear(DB::raw('COALESCE(paid_at, created_at)'),$month->year)
+    ->whereMonth(DB::raw('COALESCE(paid_at, created_at)'),$month->month)
+    ->sum('amount');
+   $revenueChart[]=['label'=>$month->format('M Y'),'amount'=>$amount];
+  }
+  $maxRevenue=max(array_column($revenueChart,'amount') ?: [0]);
+  return view('dashboard',compact('counts','recent','todayRevenue','monthRevenue','totalRevenue','revenueChart','maxRevenue'));
  }
  public function index(string $module){
   abort_unless(isset($this->modules[$module]),404); $m=$this->modules[$module];
