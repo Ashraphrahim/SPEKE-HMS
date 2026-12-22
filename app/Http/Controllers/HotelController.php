@@ -1,8 +1,8 @@
 <?php
-namespace App\\Http\\Controllers;
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Facades\\DB;
-use Illuminate\\Support\\Str;
+namespace App\Http\Controllers;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 class HotelController {
  private array $modules = [
   'rooms'=>['title'=>'Rooms','table'=>'rooms','fields'=>['room_number'=>'Room number','room_type'=>'Room type','floor'=>'Floor','rate'=>'Rate (UGX)','status'=>'Status']],
